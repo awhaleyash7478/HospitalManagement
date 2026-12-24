@@ -26,15 +26,17 @@ public class PatientController {
 
     }
 
-    @GetMapping("/search/{patientId}")
-    public PatientEntity searchPatient(@PathVariable Long patientId)
-    {
-        return patientManagement.searchPatient(patientId);
 
-    }
     @DeleteMapping("/delete/{patientId}")
     public String deletePatientById(@PathVariable Long patientId)
     {
         return patientManagement.deletePatientById(patientId);
+    }
+
+
+    @GetMapping("/search/{value}")
+    public PatientEntity allInOneSearch(@PathVariable String value)
+    {
+        return patientManagement.allInOneSearch(value);
     }
 }

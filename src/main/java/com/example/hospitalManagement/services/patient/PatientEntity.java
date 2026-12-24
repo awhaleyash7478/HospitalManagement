@@ -16,7 +16,7 @@ public class PatientEntity {
      @GeneratedValue (strategy = GenerationType.IDENTITY)
  private   Long  patientId;
     @NotBlank(message = "name cannot be empty")
-    private String  patient_name;
+    private String patientName;
     @NotNull(message = "Date of birth is required")
     @Past(message = "Dob should be in past")
     private LocalDate dob;
