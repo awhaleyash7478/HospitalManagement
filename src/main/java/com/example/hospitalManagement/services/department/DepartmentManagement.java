@@ -1,17 +1,23 @@
 package com.example.hospitalManagement.services.department;
 
 import com.example.hospitalManagement.repository.DepartmentRepository;
+import com.example.hospitalManagement.services.doctor.DoctorEntity;
+import com.example.hospitalManagement.services.doctor.DoctorManagement;
 import org.springframework.stereotype.Service;
 
 import java.util.HashMap;
 import java.util.List;
+import java.util.Optional;
+
 @Service
-//TODO:add functionlaity to view doctors of dep
+
 public class DepartmentManagement {
     DepartmentRepository departmentRepository;
-    public DepartmentManagement(DepartmentRepository departmentRepository)
+    DoctorManagement doctorManagement;
+    public DepartmentManagement(DepartmentRepository departmentRepository,DoctorManagement doctorManagement)
     {
         this.departmentRepository=departmentRepository;
+        this.doctorManagement=doctorManagement;
     }
     public String createDepartment(DepartmentEntity departmentEntity)
     {
@@ -79,5 +85,10 @@ public class DepartmentManagement {
             return depName + " Status set to: " + status;
         }
     }
+    public Optional<List<DoctorEntity>> filterbyDepartment(String department)
+    {
+        return doctorManagement.filterByDepartment(department);
+    }
+    
 
 }
