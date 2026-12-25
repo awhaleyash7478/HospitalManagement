@@ -93,4 +93,15 @@ public class DoctorManagement {
     {
         return doctorRepository.findAll();
     }
+
+    public String deleteDoctor(Long drId) {
+        if(doctorRepository.existsById(drId)) {
+            doctorRepository.deleteById(drId);
+            return "Dr deleted Successfully";
+        }else
+        {
+            return "Dr not Exists";
+        }
+
+    }
 }

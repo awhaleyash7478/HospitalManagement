@@ -46,4 +46,9 @@ public class DoctorController {
     {
         return doctorManagement.viewAllDoctors();
     }
+    @DeleteMapping("/{drId}")
+    public String deleteDoctor(@PathVariable Long drId)
+    {
+        return doctorManagement.deleteDoctor(drId);
+    }
 }

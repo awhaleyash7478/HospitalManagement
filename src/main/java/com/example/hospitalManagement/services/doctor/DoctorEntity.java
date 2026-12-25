@@ -7,6 +7,8 @@ import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.PositiveOrZero;
 import lombok.Data;
 
+import java.util.List;
+
 @Entity
 @Data
 public class DoctorEntity {
@@ -37,4 +39,6 @@ public class DoctorEntity {
          }
          @Enumerated(EnumType.STRING)
     private DoctorStatus doctorStatus;
+    @OneToMany(mappedBy = "doctor", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<DoctorScheduleEntity> schedules;
 }
